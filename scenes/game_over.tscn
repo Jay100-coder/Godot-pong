@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://vnmc8vmw4pqg"]
+
+[ext_resource type="Script" uid="uid://ck3fehp2184mx" path="res://scripts/game_over.gd" id="1_wqhvx"]
+[ext_resource type="FontFile" uid="uid://cu6em0u7j1gt4" path="res://assets/Teko/static/Teko-Medium.ttf" id="2_wqhvx"]
+
+[node name="GameOver" type="Node2D" unique_id=1379119303]
+script = ExtResource("1_wqhvx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=586047879]
+offset_right = 803.0
+offset_bottom = 454.0
+color = Color(0, 0, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=998947217]
+offset_right = 802.0
+offset_bottom = 454.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=137617201]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="GameOver Text" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1902936030]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wqhvx")
+theme_override_font_sizes/font_size = 50
+text = "GAMEOVER"
+horizontal_alignment = 1

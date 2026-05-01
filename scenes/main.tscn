@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://ceu771rqxpk0b"]
+
+[ext_resource type="Texture2D" uid="uid://ccvu66v50xu03" path="res://assets/Board.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dhkfvsy0xqrk4" path="res://scripts/main.gd" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://d1ebfo643hxxs" path="res://scenes/lightning_power_up.tscn" id="2_85g3d"]
+[ext_resource type="PackedScene" uid="uid://csc03fm74ns2u" path="res://scenes/frozen_powerup.tscn" id="3_choun"]
+[ext_resource type="AudioStream" uid="uid://bpf5g6p78hv0e" path="res://assets/edm-zap.mp3" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://d1ffmnth85oft" path="res://scenes/duplicate_powerup.tscn" id="4_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://d0mhhmuye7pf1" path="res://assets/ice-freezing_LGyWpxlP.mp3" id="5_tefeu"]
+[ext_resource type="AudioStream" uid="uid://lx31lgc7xuae" path="res://assets/pop.mp3" id="6_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://bi48q4c4lvhrk" path="res://scenes/score.tscn" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://b2emgalgpv328" path="res://assets/pickupCoin.wav" id="10_choun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(800, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(10, 466)
+
+[node name="Main" type="Node2D" unique_id=1394506967]
+script = ExtResource("1_tbgi4")
+lightning_powerup_scene = ExtResource("2_85g3d")
+frozen_powerup_scene = ExtResource("3_choun")
+duplicate_powerup_scene = ExtResource("4_ya4ey")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=489935570]
+texture = ExtResource("1_o5qli")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1292115489]
+collision_layer = 2
+collision_mask = 12
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=146909052]
+position = Vector2(401, 19)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=660028589]
+position = Vector2(401, 494)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Left" type="Area2D" parent="Walls" unique_id=1023188205]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=579785957]
+position = Vector2(-5, 223)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Right" type="Area2D" parent="Walls" unique_id=1243705577]
+position = Vector2(810, 0)
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right" unique_id=408686794]
+position = Vector2(-5, 223)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Score" parent="." unique_id=1962622368 instance=ExtResource("6_tefeu")]
+
+[node name="Powerup Timer" type="Timer" parent="." unique_id=1054154616]
+wait_time = 3.0
+one_shot = true
+
+[node name="Frozen Timer" type="Timer" parent="." unique_id=46916791]
+one_shot = true
+
+[node name="Game Time" type="Timer" parent="." unique_id=1567164847]
+wait_time = 120.0
+one_shot = true
+
+[node name="Lightning" type="AudioStreamPlayer2D" parent="." unique_id=528635859]
+stream = ExtResource("4_jyhfs")
+
+[node name="Frost" type="AudioStreamPlayer2D" parent="." unique_id=1296870366]
+stream = ExtResource("5_tefeu")
+volume_db = 10.0
+
+[node name="Pop" type="AudioStreamPlayer2D" parent="." unique_id=92713383]
+stream = ExtResource("6_o6xl0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=62151832]
+stream = ExtResource("10_choun")
+
+[connection signal="body_entered" from="Walls/Left" to="." method="_on_left_body_entered"]
+[connection signal="body_entered" from="Walls/Right" to="." method="_on_right_body_entered"]
+[connection signal="timeout" from="Powerup Timer" to="." method="_on_powerup_timer_timeout"]
+[connection signal="timeout" from="Game Time" to="." method="gameOver"]

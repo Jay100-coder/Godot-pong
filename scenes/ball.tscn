@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bkgsgplmdrdk4"]
+
+[ext_resource type="Texture2D" uid="uid://yvr31h8u2yoa" path="res://assets/Ball.png" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://du14u0ndirm65" path="res://scripts/ball.gd" id="1_cxlvu"]
+[ext_resource type="AudioStream" uid="uid://cdbd4awyjhq63" path="res://assets/paddle_hit.wav" id="3_f7cbr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
+radius = 14.142136
+
+[node name="Ball" type="CharacterBody2D" unique_id=1257475188 groups=["Balls"]]
+collision_layer = 4
+collision_mask = 27
+script = ExtResource("1_cxlvu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957021952]
+texture = ExtResource("1_7s4qf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=205726080]
+shape = SubResource("CircleShape2D_cxlvu")
+
+[node name="PowerUp" type="Timer" parent="." unique_id=1633588314]
+wait_time = 5.0
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=895045585]
+stream = ExtResource("3_f7cbr")
+
+[connection signal="timeout" from="PowerUp" to="." method="_on_power_up_timeout"]

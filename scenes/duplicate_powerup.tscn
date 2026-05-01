@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d1ffmnth85oft"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qn4a"]
+size = Vector2(24.5, 39)
+
+[node name="Duplicate Powerup" type="Node2D" unique_id=1714934610]
+
+[node name="Label" type="Label" parent="." unique_id=498718357]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = -11.5
+offset_right = 11.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+theme_override_font_sizes/font_size = 30
+text = "3"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=42088655]
+collision_layer = 17
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1336022198]
+position = Vector2(1.75, 6.5)
+shape = SubResource("RectangleShape2D_2qn4a")

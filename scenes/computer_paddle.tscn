@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://1sbsmeq48025"]
+
+[ext_resource type="Script" uid="uid://bp2tm4lycrrvk" path="res://scripts/computer_paddle.gd" id="1_befy0"]
+[ext_resource type="Texture2D" uid="uid://ddujqo2jlfrvd" path="res://assets/Computer.png" id="1_mt0nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt0nx"]
+size = Vector2(17, 119)
+
+[node name="Computer Paddle" type="StaticBody2D" unique_id=2117665558]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_befy0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1297260024]
+texture = ExtResource("1_mt0nx")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1281795635]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_mt0nx")

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bi48q4c4lvhrk"]
+
+[ext_resource type="Texture2D" uid="uid://dcfhkll0vmumm" path="res://assets/ScoreBar.png" id="1_bak1h"]
+[ext_resource type="FontFile" uid="uid://cqof502662yta" path="res://assets/Teko/static/Teko-Bold.ttf" id="2_plgac"]
+[ext_resource type="FontFile" uid="uid://q0fc255myh4" path="res://assets/Teko/static/Teko-Regular.ttf" id="3_lew60"]
+
+[node name="Score" type="CanvasLayer" unique_id=1033163910]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1597334741]
+offset_right = 803.0
+offset_bottom = 63.0
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1115741389]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=307745513]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_bak1h")
+
+[node name="FirstScore" type="Label" parent="PanelContainer/HBoxContainer/TextureRect" unique_id=2138120511]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -11.5
+offset_right = 113.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_plgac")
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 2
+
+[node name="Time" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1948550923]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_lew60")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=130014089]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_bak1h")
+flip_h = true
+
+[node name="SecondScore" type="Label" parent="PanelContainer/HBoxContainer/TextureRect2" unique_id=568338803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -11.5
+offset_right = 113.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_plgac")
+theme_override_font_sizes/font_size = 20
+text = "0"

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dyiefasrx42nk"]
+
+[ext_resource type="Script" uid="uid://du31sviosw52" path="res://scripts/start_screen.gd" id="1_o7i0r"]
+[ext_resource type="FontFile" uid="uid://c2tkhgp77y876" path="res://assets/Teko/static/Teko-SemiBold.ttf" id="2_he1sj"]
+[ext_resource type="FontFile" uid="uid://q0fc255myh4" path="res://assets/Teko/static/Teko-Regular.ttf" id="3_r2jwc"]
+
+[node name="Start screen" type="Node2D" unique_id=545350398]
+script = ExtResource("1_o7i0r")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=592269962]
+offset_right = 802.0
+offset_bottom = 457.0
+color = Color(0.09019608, 0.7764706, 1, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1103630455]
+offset_right = 803.0
+offset_bottom = 457.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=865987569]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1453321810]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_he1sj")
+theme_override_font_sizes/font_size = 100
+text = "PONG"
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=581674439]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_he1sj")
+theme_override_font_sizes/font_size = 30
+text = "First To 10"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1893244895]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_r2jwc")
+theme_override_font_sizes/font_size = 50
+text = "START"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

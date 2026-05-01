@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cdmtkr7u08mq4"]
+
+[ext_resource type="PackedScene" uid="uid://1sbsmeq48025" path="res://scenes/computer_paddle.tscn" id="1_om4aa"]
+[ext_resource type="Script" uid="uid://c7dk8iqsvtpti" path="res://scripts/ai_input.gd" id="2_8pqrt"]
+
+[node name="Computer" type="Node2D" unique_id=475146905]
+
+[node name="Computer Paddle" parent="." unique_id=1919722503 instance=ExtResource("1_om4aa")]
+
+[node name="AIInput" type="Node" parent="Computer Paddle" unique_id=1814313409]
+script = ExtResource("2_8pqrt")
+metadata/_custom_type_script = "uid://c7dk8iqsvtpti"

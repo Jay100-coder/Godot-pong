@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d1ebfo643hxxs"]
+
+[ext_resource type="Texture2D" uid="uid://dyfqsu24yhop5" path="res://assets/Lightning_bolt_simple.png" id="1_bwgm0"]
+
+[node name="Lightning PowerUp" type="Node2D" unique_id=920873924]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2033233484]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_bwgm0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1855526558]
+collision_layer = 16
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1341940978]
+polygon = PackedVector2Array(14, -29, -6, 3, 0, 2, -13, 30, 9, -2, 2, -1)

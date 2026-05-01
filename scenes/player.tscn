@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://qet1tfjqc86l"]
+
+[ext_resource type="PackedScene" uid="uid://bkadht57160lf" path="res://scenes/paddle.tscn" id="1_g2els"]
+[ext_resource type="Script" uid="uid://kgvqstxgtjnu" path="res://scripts/player_input.gd" id="2_qhqgy"]
+
+[node name="Player" type="Node2D" unique_id=2099939325]
+
+[node name="Paddle" parent="." unique_id=977031483 instance=ExtResource("1_g2els")]
+
+[node name="PlayerInput2" type="Node" parent="Paddle" unique_id=444046202]
+script = ExtResource("2_qhqgy")
+metadata/_custom_type_script = "uid://kgvqstxgtjnu"

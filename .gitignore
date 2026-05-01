@@ -1,3 +1,28 @@
-# Godot 4+ specific ignores
+# --- Godot 4 Core ---
+# Godot will regenerate this automatically when someone else opens the project.
 .godot/
-/android/
+
+# --- Export Binaries (Builds) ---
+*.html
+*.js
+*.wasm
+*.pck
+*.exe
+*.zip
+*.dmg
+*.app
+*.apk
+*.ipa
+
+# --- Mobile/Web specific icons and metadata ---
+# These are generated for specific platforms (like the Apple/Chrome icons in your screenshot).
+*.apple-touch-icon
+*.apple-touch-icon.png
+*icon.png
+*icon.ico
+
+# Ignore local editor settings and OS-specific files
+.pck.import
+*.log
+.DS_Store
+Thumbs.db
